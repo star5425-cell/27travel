@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>40대·70대 4인 가족 1월 추천 여행지 비교</title>
+    <!-- Tailwind CSS 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans KR & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons 로드 -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Noto Sans KR', 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .card-hover {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12);
+        }
+        .bar-transition {
+            transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        /* 스크롤바 커스텀 */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- 상단 헤더 섹션 -->
+    <header class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white py-10 px-4 sm:px-8 shadow-lg">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-200 border border-indigo-400/30 mb-3">
+                        <i data-lucide="users" class="w-3.5 h-3.5"></i>
+                        40대 부부 + 70대 부부 (총 4인 맞춤 가이드)
+                    </span>
+                    <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+                        1월 가족 여행지 6선 완벽 비교
+                    </h1>
+                    <p class="text-slate-300 mt-2 text-sm sm:text-base max-w-2xl">
+                        비행시간, 1월 날씨, 예상 경비부터 70대 부모님 무릎 부담도와 핵심 관광 코스까지 한눈에 비교해 보세요.
+                    </p>
+                </div>
+                <!-- 요약 뱃지 박스 -->
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 flex items-center gap-4 shrink-0">
+                    <div class="text-center px-2">
+                        <div class="text-xs text-slate-300">비교 도시</div>
+                        <div class="text-xl font-bold text-white">6개 지역</div>
+                    </div>
+                    <div class="h-8 w-px bg-white/20"></div>
+                    <div class="text-center px-2">
+                        <div class="text-xs text-slate-300">추천 일정</div>
+                        <div class="text-xl font-bold text-amber-300">3박 4일</div>
+                    </div>
+                    <div class="h-8 w-px bg-white/20"></div>
+                    <div class="text-center px-2">
+                        <div class="text-xs text-slate-300">핵심 기준</div>
+                        <div class="text-sm font-bold text-emerald-300">편안한 동선</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-8 py-8 space-y-10">
+
+        <!-- 1. 필터 및 정렬 컨트롤 바 -->
+        <section class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold text-slate-400 uppercase tracking-wider mr-1">테마 필터:</span>
+                <button onclick="filterDestinations('all')" id="btn-all" class="filter-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white shadow-sm transition">
+                    전체 보기 (6)
+                </button>
+                <button onclick="filterDestinations('warm')" id="btn-warm" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                    ☀️ 따뜻한 날씨 (13°C 이상)
+                </button>
+                <button onclick="filterDestinations('short')" id="btn-short" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                    ✈️ 3시간 이내 짧은 비행
+                </button>
+                <button onclick="filterDestinations('budget')" id="btn-budget" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+                    💰 1인 80만 원 이하 가성비
+                </button>
+            </div>
+
+            <div class="flex items-center gap-2 self-end lg:self-auto">
+                <label for="sort-select" class="text-xs font-semibold text-slate-500">정렬 기준:</label>
+                <select id="sort-select" onchange="sortDestinations(this.value)" class="bg-slate-50 border border-slate-200 text-slate-700 text-xs sm:text-sm rounded-xl px-3 py-2 font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <option value="default">추천순 (기본)</option>
+                    <option value="cost">예상 경비 낮은순</option>
+                    <option value="flight">비행시간 짧은순</option>
+                    <option value="temp">1월 기온 따뜻한순</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- 2. 한눈에 보는 시각적 비교 차트 (경비 & 비행시간 & 기온) -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- 1인 예상 경비 및 비행시간 비교 그래프 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                            <i data-lucide="wallet" class="w-5 h-5 text-indigo-600"></i>
+                            3박 4일 1인 예상 총경비 (항공+숙박+식비)
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-0.5">4인(2객실) 기준 1인당 평균 소요 예산</p>
+                    </div>
+                    <span class="text-xs font-semibold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg">단위: 만 원</span>
+                </div>
+                <div id="cost-chart-container" class="space-y-3.5 mt-4">
+                    <!-- JS로 동적 렌더링 -->
+                </div>
+            </div>
+
+            <!-- 1월 평균 기온 및 비행시간 비교 그래프 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                            <i data-lucide="thermometer-sun" class="w-5 h-5 text-amber-500"></i>
+                            1월 현지 낮 최고기온 & 인천 출발 비행시간
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-0.5">따뜻한 휴양(20°C↑) vs 선선한 온천·관광(10°C↓)</p>
+                    </div>
+                    <span class="text-xs font-semibold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-lg">1월 평균 기준</span>
+                </div>
+                <div id="temp-flight-chart-container" class="space-y-3.5 mt-4">
+                    <!-- JS로 동적 렌더링 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 여행지 상세 비교 카드 그리드 -->
+        <section>
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                    <i data-lucide="map-pin" class="w-5 h-5 text-indigo-600"></i>
+                    여행지별 핵심 특징 및 추천 관광지
+                </h2>
+                <span id="result-count" class="text-xs font-semibold text-slate-500">총 6개 여행지 표시 중</span>
+            </div>
+            
+            <div id="cards-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                <!-- JS로 동적 카드 생성 -->
+            </div>
+        </section>
+
+        <!-- 4. 두 세대(40대·70대) 동반 여행 의사결정 가이드 -->
+        <section class="bg-gradient-to-br from-indigo-50 via-white to-amber-50/50 rounded-2xl p-6 sm:p-8 border border-indigo-100 shadow-sm">
+            <h2 class="text-lg sm:text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                <i data-lucide="compass" class="w-5 h-5 text-indigo-600"></i>
+                우리 가족 취향별 최종 선택 가이드
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="bg-white/90 p-4 rounded-xl border border-slate-200/70 shadow-xs">
+                    <div class="text-xs font-bold text-emerald-600 mb-1">☀️ 따뜻한 날씨 + 짧은 비행</div>
+                    <div class="font-bold text-slate-800 text-base mb-1.5">대만 타이베이</div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        비행시간 2시간 40분에 15~19°C의 포근한 날씨! 온천과 미식, 4인 택시 투어로 부모님 체력 부담이 적습니다.
+                    </p>
+                </div>
+                <div class="bg-white/90 p-4 rounded-xl border border-slate-200/70 shadow-xs">
+                    <div class="text-xs font-bold text-amber-600 mb-1">🌴 한여름 호캉스 + 화려한 휴양</div>
+                    <div class="font-bold text-slate-800 text-base mb-1.5">태국 방콕</div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        1월 건기라 쾌청한 28~32°C! 5성급 리조트 수영장과 디너 크루즈, 타이 마사지로 품격 있는 휴양을 즐기세요.
+                    </p>
+                </div>
+                <div class="bg-white/90 p-4 rounded-xl border border-slate-200/70 shadow-xs">
+                    <div class="text-xs font-bold text-indigo-600 mb-1">♨️ 1시간대 비행 + 효도 온천 정석</div>
+                    <div class="font-bold text-slate-800 text-base mb-1.5">일본 규슈 (후쿠오카·유후인)</div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        가장 깔끔한 치안과 위생! 쌀쌀한 1월 날씨에 노천 온천과 가이세키 요리를 즐기며 1일 차량 투어로 편하게 이동합니다.
+                    </p>
+                </div>
+                <div class="bg-white/90 p-4 rounded-xl border border-slate-200/70 shadow-xs">
+                    <div class="text-xs font-bold text-sky-600 mb-1">💰 초가성비 + 평지 산책</div>
+                    <div class="font-bold text-slate-800 text-base mb-1.5">중국 다롄 (대련)</div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        비행 1시간 15분, 1인 50~70만 원대! 계단 없는 해안 평지와 트램 투어로 무릎 부담이 적고 호텔 가성비가 압도적입니다.
+                    </p>
+                </div>
+                <div class="bg-white/90 p-4 rounded-xl border border-slate-200/70 shadow-xs">
+                    <div class="text-xs font-bold text-purple-600 mb-1">🚢 우아한 정원 유람 + 대도시 야경</div>
+                    <div class="font-bold text-slate-800 text-base mb-1.5">중국 상하이 & 항저우</div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        20만 원대 저렴한 직항 항공권! 항저우 서호 유람선과 상하이 와이탄 야경을 고속철로 우아하게 묶어 다녀옵니다.
+                    </p>
+                </div>
+                <div class="bg-white/90 p-4 rounded-xl border border-slate-200/70 shadow-xs">
+                    <div class="text-xs font-bold text-rose-600 mb-1">⛰️ 부모님 버킷리스트 1순위</div>
+                    <div class="font-bold text-slate-800 text-base mb-1.5">중국 장가계</div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        케이블카·엘리베이터 시설이 완벽해 걷기 편하며, 4인 단독 노쇼핑 패키지를 이용하면 40대 자녀분도 아주 편합니다.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 상세 보기 모달 -->
+    <div id="detail-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="closeModal(event)">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 p-6 sm:p-8 relative" onclick="event.stopPropagation()">
+            <button onclick="hideModal()" class="absolute top-5 right-5 p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 transition">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div id="modal-content">
+                <!-- JS로 상세 내용 채움 -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 6개 추천 여행지 데이터 정의
+        const destinations = [
+            {
+                id: 'taipei',
+                name: '대만 타이베이',
+                country: '대만 (Taiwan)',
+                badge: '따뜻함 + 짧은 비행 추천',
+                badgeColor: 'bg-emerald-100 text-emerald-800',
+                headerGradient: 'from-emerald-600 to-teal-700',
+                icon: 'sun',
+                flightMinutes: 160,
+                flightText: '약 2시간 40분',
+                tempMin: 13,
+                tempMax: 19,
+                tempText: '13°C ~ 19°C',
+                weatherDesc: '포근한 봄·가을 날씨 (간헐적 보슬비)',
+                costMin: 85,
+                costMax: 115,
+                costAvg: 100,
+                costText: '약 85만 ~ 115만 원',
+                flightPrice: '약 35만 ~ 45만 원',
+                hotelPrice: '4~5성급 1박 15~22만 원',
+                kneeScore: 4, // 5점 만점 (무릎/체력 편안함)
+                foodScore: 5,
+                tags: ['warm', 'short'],
+                summary: '치안·위생이 깔끔하고 온천과 미식이 어우러져 40대와 70대 모두 실패 없는 따뜻한 효도 여행지',
+                spots: [
+                    { name: '베이터우 온천마을', desc: '유황 온천욕과 지열곡 산책으로 부모님 피로 해소' },
+                    { name: '예류·스펀·지우펀 투어', desc: '4인 전용 택시 투어 이용 시 이동과 걷기 부담 최소화' },
+                    { name: '고궁박물관 & 딘타이펑', desc: '쾌적한 실내 관람과 한국인 입맛에 딱 맞는 딤섬 식사' },
+                    { name: '타이베이 101 전망대', desc: '초고속 엘리베이터로 편하게 감상하는 시내 파노라마 야경' }
+                ],
+                seniorTip: '4인 가족이므로 대중교통 대신 "한국어 가능 4인 택시 투어(일일 약 15~18만 원)"를 활용하면 부모님이 비 맞거나 오래 걸으실 일이 전혀 없습니다.'
+            },
+            {
+                id: 'bangkok',
+                name: '태국 방콕',
+                country: '태국 (Thailand)',
+                badge: '한여름 호캉스 · 휴양 1위',
+                badgeColor: 'bg-amber-100 text-amber-800',
+                headerGradient: 'from-amber-500 to-orange-600',
+                icon: 'palmtree',
+                flightMinutes: 340,
+                flightText: '약 5시간 40분',
+                tempMin: 22,
+                tempMax: 32,
+                tempText: '22°C ~ 32°C',
+                weatherDesc: '쾌청한 건기 한여름 날씨 (습도 낮음)',
+                costMin: 100,
+                costMax: 140,
+                costAvg: 120,
+                costText: '약 100만 ~ 140만 원',
+                flightPrice: '약 48만 ~ 62만 원',
+                hotelPrice: '5성급 리조트 1박 18~28만 원',
+                kneeScore: 4,
+                foodScore: 4,
+                tags: ['warm'],
+                summary: '1월 건기라 날씨가 환상적이며, 강변 5성급 리조트 호캉스와 디너 크루즈·마사지로 품격 있는 휴양 가능',
+                spots: [
+                    { name: '차오프라야 강변 리조트', desc: '수영장과 정원이 잘 꾸며진 특급 호텔에서 여유로운 휴식' },
+                    { name: '선셋 디너 크루즈', desc: '걷지 않고 시원한 강바람을 맞으며 즐기는 야경과 뷔페' },
+                    { name: '아이콘시암 (ICONSIAM)', desc: '시원한 초대형 럭셔리 쇼핑몰 내 수상시장 체험 및 미식' },
+                    { name: '프리미엄 스파 & 타이 마사지', desc: '어르신 맞춤형 아로마 오일 마사지로 여행 피로 회복' }
+                ],
+                seniorTip: '한낮 야외 사원 투어는 더울 수 있으니 오전 일찍 짧게 둘러보고, 오후에는 호텔 휴식 및 쇼핑몰·크루즈 위주로 일정을 잡는 것이 좋습니다.'
+            },
+            {
+                id: 'kyushu',
+                name: '일본 규슈 (후쿠오카·유후인)',
+                country: '일본 (Japan)',
+                badge: '온천 료칸 효도 정석',
+                badgeColor: 'bg-indigo-100 text-indigo-800',
+                headerGradient: 'from-indigo-600 to-blue-700',
+                icon: 'sparkles',
+                flightMinutes: 80,
+                flightText: '약 1시간 20분',
+                tempMin: 3,
+                tempMax: 10,
+                tempText: '3°C ~ 10°C',
+                weatherDesc: '선선한 초겨울 날씨 (노천 온천 최적)',
+                costMin: 95,
+                costMax: 130,
+                costAvg: 112,
+                costText: '약 95만 ~ 130만 원',
+                flightPrice: '약 25만 ~ 35만 원',
+                hotelPrice: '료칸(조·석식 포함) 1박 35~50만 원',
+                kneeScore: 4,
+                foodScore: 5,
+                tags: ['short'],
+                summary: '1시간 20분 초단거리 비행과 깔끔한 환경! 쌀쌀한 1월에 즐기는 노천 온천욕과 가이세키 요리가 일품',
+                spots: [
+                    { name: '유후인 온천 료칸 1박', desc: '프라이빗 노천탕과 정갈한 가이세키 정식 체험' },
+                    { name: '긴린코 호수 & 유노츠보 거리', desc: '아침 물안개가 피어오르는 평탄한 호수 산책로' },
+                    { name: '벳푸 가마도 지옥온천', desc: '에메랄드빛 온천수 관람과 족욕·온천 달걀 체험' },
+                    { name: '후쿠오카 캐널시티 & 하카타', desc: '모츠나베·장어덮밥 미식 및 백화점 쇼핑' }
+                ],
+                seniorTip: '4인 가족이 기차를 갈아타며 짐을 옮기면 힘드니, 공항에서 유후인·벳푸를 도는 "한국인 전용 1일 차량 투어"를 예약하면 매우 쾌적합니다.'
+            },
+            {
+                id: 'dalian',
+                name: '중국 다롄 (대련)',
+                country: '중국 랴오닝성 (China)',
+                badge: '초단거리 · 평지 가성비 1위',
+                badgeColor: 'bg-sky-100 text-sky-800',
+                headerGradient: 'from-sky-600 to-cyan-700',
+                icon: 'ship',
+                flightMinutes: 75,
+                flightText: '약 1시간 15분',
+                tempMin: -4,
+                tempMax: 2,
+                tempText: '-4°C ~ 2°C',
+                weatherDesc: '맑고 추운 겨울 날씨 (방한 복장 필수)',
+                costMin: 50,
+                costMax: 70,
+                costAvg: 60,
+                costText: '약 50만 ~ 70만 원',
+                flightPrice: '약 20만 ~ 28만 원',
+                hotelPrice: '5성급 호텔 1박 9~13만 원',
+                kneeScore: 5,
+                foodScore: 4,
+                tags: ['short', 'budget'],
+                summary: '제주도급 1시간 15분 비행! 계단 없는 평지 산책로와 빈티지 트램, 특급호텔 가성비로 무릎과 지갑 모두 편안함',
+                spots: [
+                    { name: '성해광장 (싱하이 광장)', desc: '아시아 최대 규모의 평탄한 해안 광장 산책' },
+                    { name: '동방수성 (동양의 베니스)', desc: '유럽풍 운하를 따라 곤돌라를 타고 편하게 유람' },
+                    { name: '201번 빈티지 트램', desc: '100년 역사의 노면전차를 타고 시내 풍경 감상' },
+                    { name: '뤼순 역사 탐방', desc: '안중근 의사 순국지 등 의미 있는 근현대사 코스' }
+                ],
+                seniorTip: '택시비(디디추싱)가 기본요금 2천 원대로 매우 저렴해 4인이 택시 한 대로 문 앞에서 문 앞까지 이동할 수 있어 추위와 걷기 부담을 줄일 수 있습니다.'
+            },
+            {
+                id: 'hangzhou',
+                name: '중국 상하이 & 항저우',
+                country: '중국 (China)',
+                badge: '저렴한 직항 · 우아한 정원',
+                badgeColor: 'bg-purple-100 text-purple-800',
+                headerGradient: 'from-purple-600 to-indigo-700',
+                icon: 'building-2',
+                flightMinutes: 135,
+                flightText: '약 2시간 15분',
+                tempMin: 1,
+                tempMax: 9,
+                tempText: '1°C ~ 9°C',
+                weatherDesc: '쌀쌀한 늦가을~초겨울 날씨',
+                costMin: 65,
+                costMax: 85,
+                costAvg: 75,
+                costText: '약 65만 ~ 85만 원',
+                flightPrice: '약 26만 ~ 33만 원',
+                hotelPrice: '4~5성급 호텔 1박 12~18만 원',
+                kneeScore: 5,
+                foodScore: 5,
+                tags: ['short', 'budget'],
+                summary: '20만 원대 저렴한 상하이 직항으로 입국해 고속철로 항저우 서호 유람선과 상하이 화려한 야경을 함께 즐기는 품격 코스',
+                spots: [
+                    { name: '항저우 서호 유람선', desc: '평탄한 호수 산책로와 배를 타고 감상하는 수묵화 풍경' },
+                    { name: '상하이 와이탄 & 황푸강 유람선', desc: '동방명주와 유럽풍 건물이 어우러진 세계 최고 수준 야경' },
+                    { name: '예원 & 상하이 옛거리', desc: '명나라 시대 전통 정원 산책과 샤오롱바오 미식' },
+                    { name: '항저우 용정차 마을', desc: '고즈넉한 차밭 풍경 속에서 즐기는 따뜻한 녹차 티타임' }
+                ],
+                seniorTip: '향신료가 강하지 않고 담백한 강남 요리(동파육, 새우요리)가 주를 이루어 70대 부모님 식사 만족도가 매우 높습니다.'
+            },
+            {
+                id: 'zhangjiajie',
+                name: '중국 장가계',
+                country: '중국 후난성 (China)',
+                badge: '부모님 버킷리스트 1순위',
+                badgeColor: 'bg-rose-100 text-rose-800',
+                headerGradient: 'from-rose-600 to-red-700',
+                icon: 'mountain',
+                flightMinutes: 210,
+                flightText: '약 3시간 30분',
+                tempMin: 2,
+                tempMax: 9,
+                tempText: '2°C ~ 9°C',
+                weatherDesc: '선선하고 상쾌한 산악 날씨',
+                costMin: 80,
+                costMax: 110,
+                costAvg: 95,
+                costText: '약 80만 ~ 110만 원',
+                flightPrice: '패키지 포함 또는 약 40만 원대',
+                hotelPrice: '5성급 리조트 1박 10~15만 원',
+                kneeScore: 4,
+                foodScore: 4,
+                tags: ['budget'],
+                summary: '"효도 관광의 대명사"! 케이블카와 엘리베이터 시설이 완벽해 가파른 등산 없이 압도적인 대자연을 감상',
+                spots: [
+                    { name: '천문산 케이블카 & 귀곡잔도', desc: '세계 최장 케이블카로 정상까지 한 번에 올라 절벽 산책' },
+                    { name: '원가계 & 백룡 엘리베이터', desc: '326m 절벽 엘리베이터를 타고 아바타 배경 기암괴석 감상' },
+                    { name: '보봉호수 유람선', desc: '산속에 자리한 에메랄드빛 호수 위에서 즐기는 유람' },
+                    { name: '십리화랑 모노레일', desc: '걷지 않고 모노레일에 앉아 기암절벽 계곡 풍경 감상' }
+                ],
+                seniorTip: '자유여행보다 4인 가족 단독 차량·가이드가 배정되는 "노쇼핑·노옵션 단독 패키지"를 이용하면 40대 부부도 길 찾을 걱정 없이 편합니다.'
+            }
+        ];
+
+        let currentFilter = 'all';
+        let currentSort = 'default';
+
+        // 초기화 실행
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCharts(destinations);
+            renderCards(destinations);
+            lucide.createIcons();
+        });
+
+        // 시각적 비교 그래프 렌더링
+        function renderCharts(data) {
+            const costContainer = document.getElementById('cost-chart-container');
+            const tempContainer = document.getElementById('temp-flight-chart-container');
+
+            // 1. 예상 경비 바 차트
+            costContainer.innerHTML = data.map(item => {
+                const widthPercent = Math.min(100, Math.round((item.costAvg / 140) * 100));
+                const barColor = item.costAvg <= 75 ? 'bg-emerald-500' : (item.costAvg <= 105 ? 'bg-indigo-500' : 'bg-amber-500');
+                return `
+                    <div>
+                        <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1">
+                            <span class="text-slate-700">${item.name}</span>
+                            <span class="text-slate-900 font-bold">${item.costText}</span>
+                        </div>
+                        <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+                            <div class="${barColor} h-3 rounded-full bar-transition" style="width: ${widthPercent}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // 2. 기온 & 비행시간 비교 차트
+            tempContainer.innerHTML = data.map(item => {
+                // 기온 시각화 (최저 -5도 ~ 최고 35도 기준)
+                const tempPercent = Math.max(12, Math.min(100, Math.round(((item.tempMax + 5) / 40) * 100)));
+                const tempColor = item.tempMax >= 19 ? 'bg-gradient-to-r from-amber-400 to-orange-500' : (item.tempMax >= 9 ? 'bg-gradient-to-r from-sky-400 to-indigo-500' : 'bg-gradient-to-r from-blue-500 to-cyan-600');
+                
+                return `
+                    <div>
+                        <div class="flex justify-between items-center text-xs sm:text-sm font-semibold mb-1">
+                            <div class="flex items-center gap-2">
+                                <span class="text-slate-700">${item.name}</span>
+                                <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">✈️ ${item.flightText}</span>
+                            </div>
+                            <span class="font-bold ${item.tempMax >= 19 ? 'text-orange-600' : 'text-sky-700'}">${item.tempText}</span>
+                        </div>
+                        <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden">
+                            <div class="${tempColor} h-3 rounded-full bar-transition" style="width: ${tempPercent}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 여행지 카드 그리드 렌더링
+        function renderCards(data) {
+            const grid = document.getElementById('cards-grid');
+            const countLabel = document.getElementById('result-count');
+            countLabel.textContent = `총 ${data.length}개 여행지 표시 중`;
+
+            if (data.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-white rounded-2xl border border-slate-200">
+                        <p class="text-slate-500 font-medium">선택한 조건에 맞는 여행지가 없습니다. 다른 필터를 선택해 주세요.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = data.map(item => {
+                // 별점 아이콘 생성 (무릎/동선 편의성)
+                const stars = Array.from({ length: 5 }, (_, i) => 
+                    `<span class="${i < item.kneeScore ? 'text-amber-400' : 'text-slate-200'}">★</span>`
+                ).join('');
+
+                return `
+                    <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200/90 flex flex-col justify-between card-hover">
+                        <div>
+                            <!-- 카드 상단 컬러 배너 -->
+                            <div class="bg-gradient-to-r ${item.headerGradient} p-5 text-white relative">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-xs text-white">
+                                        ${item.badge}
+                                    </span>
+                                    <span class="text-xs font-medium text-white/90">${item.country}</span>
+                                </div>
+                                <h3 class="text-xl font-extrabold tracking-tight flex items-center gap-2">
+                                    ${item.name}
+                                </h3>
+                                <p class="text-xs text-white/90 mt-1.5 line-clamp-2 leading-relaxed">
+                                    ${item.summary}
+                                </p>
+                            </div>
+
+                            <!-- 핵심 스펙 3열 요약 -->
+                            <div class="grid grid-cols-3 divide-x divide-slate-100 border-b border-slate-100 bg-slate-50/70 py-3 px-2 text-center">
+                                <div>
+                                    <div class="text-[11px] text-slate-400 font-medium">비행시간</div>
+                                    <div class="text-xs sm:text-sm font-bold text-slate-800 mt-0.5">${item.flightText.replace('약 ', '')}</div>
+                                </div>
+                                <div>
+                                    <div class="text-[11px] text-slate-400 font-medium">1월 기온</div>
+                                    <div class="text-xs sm:text-sm font-bold ${item.tempMax >= 19 ? 'text-orange-600' : 'text-sky-700'} mt-0.5">${item.tempText}</div>
+                                </div>
+                                <div>
+                                    <div class="text-[11px] text-slate-400 font-medium">1인 총예산</div>
+                                    <div class="text-xs sm:text-sm font-bold text-indigo-600 mt-0.5">${item.costMin}~${item.costMax}만</div>
+                                </div>
+                            </div>
+
+                            <!-- 주요 추천 관광지 리스트 -->
+                            <div class="p-5 space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">주요 추천 관광지</span>
+                                    <span class="text-xs font-semibold text-slate-600">동선 편의: ${stars}</span>
+                                </div>
+                                <ul class="space-y-2">
+                                    ${item.spots.map(spot => `
+                                        <li class="flex items-start gap-2 text-xs">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 mt-1.5 shrink-0"></span>
+                                            <div>
+                                                <span class="font-bold text-slate-800">${spot.name}:</span>
+                                                <span class="text-slate-600">${spot.desc}</span>
+                                            </div>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- 하단 상세 보기 버튼 -->
+                        <div class="px-5 pb-5 pt-2">
+                            <button onclick="openModal('${item.id}')" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 shadow-xs">
+                                <span>숙박·항공 시세 및 부모님 동반 팁 보기</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // 필터링 로직
+        function filterDestinations(filterType) {
+            currentFilter = filterType;
+            
+            // 버튼 스타일 업데이트
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
+                btn.classList.add('bg-slate-100', 'text-slate-600');
+            });
+            const activeBtn = document.getElementById(`btn-${filterType}`);
+            activeBtn.classList.remove('bg-slate-100', 'text-slate-600');
+            activeBtn.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+
+            applyFilterAndSort();
+        }
+
+        // 정렬 로직
+        function sortDestinations(sortType) {
+            currentSort = sortType;
+            applyFilterAndSort();
+        }
+
+        function applyFilterAndSort() {
+            let filtered = [...destinations];
+
+            if (currentFilter === 'warm') {
+                filtered = filtered.filter(d => d.tempMax >= 15);
+            } else if (currentFilter === 'short') {
+                filtered = filtered.filter(d => d.flightMinutes <= 180);
+            } else if (currentFilter === 'budget') {
+                filtered = filtered.filter(d => d.costMin <= 80);
+            }
+
+            if (currentSort === 'cost') {
+                filtered.sort((a, b) => a.costAvg - b.costAvg);
+            } else if (currentSort === 'flight') {
+                filtered.sort((a, b) => a.flightMinutes - b.flightMinutes);
+            } else if (currentSort === 'temp') {
+                filtered.sort((a, b) => b.tempMax - a.tempMax);
+            }
+
+            renderCharts(filtered);
+            renderCards(filtered);
+        }
+
+        // 상세 모달 열기
+        function openModal(id) {
+            const item = destinations.find(d => d.id === id);
+            if (!item) return;
+
+            const modal = document.getElementById('detail-modal');
+            const content = document.getElementById('modal-content');
+
+            content.innerHTML = `
+                <div class="mb-5">
+                    <span class="inline-block px-3 py-1 rounded-full text-xs font-bold ${item.badgeColor} mb-2">
+                        ${item.badge}
+                    </span>
+                    <h3 class="text-2xl font-extrabold text-slate-900">${item.name} <span class="text-sm font-medium text-slate-400">(${item.country})</span></h3>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">${item.summary}</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
+                        <div class="text-xs text-slate-400 font-semibold">✈️ 인천 출발 왕복 항공권</div>
+                        <div class="text-sm font-bold text-slate-800 mt-1">${item.flightPrice} (${item.flightText})</div>
+                    </div>
+                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
+                        <div class="text-xs text-slate-400 font-semibold">🏨 추천 숙박 1박 시세 (2인 1실)</div>
+                        <div class="text-sm font-bold text-slate-800 mt-1">${item.hotelPrice}</div>
+                    </div>
+                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
+                        <div class="text-xs text-slate-400 font-semibold">🌡️ 1월 현지 날씨 특징</div>
+                        <div class="text-sm font-bold text-slate-800 mt-1">${item.tempText} · ${item.weatherDesc}</div>
+                    </div>
+                    <div class="bg-indigo-50/70 p-3.5 rounded-xl border border-indigo-100">
+                        <div class="text-xs text-indigo-600 font-semibold">💰 3박 4일 1인 예상 총경비</div>
+                        <div class="text-sm font-extrabold text-indigo-900 mt-1">${item.costText}</div>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <h4 class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-1.5">
+                        <i data-lucide="map" class="w-4 h-4 text-indigo-600"></i>
+                        핵심 추천 명소 & 추천 이유
+                    </h4>
+                    <div class="space-y-2.5">
+                        ${item.spots.map(s => `
+                            <div class="p-3 rounded-xl bg-white border border-slate-200/80 shadow-2xs">
+                                <div class="font-bold text-xs sm:text-sm text-slate-800">${s.name}</div>
+                                <div class="text-xs text-slate-600 mt-0.5">${s.desc}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="bg-amber-50 border border-amber-200/80 rounded-2xl p-4">
+                    <div class="text-xs font-extrabold text-amber-800 flex items-center gap-1.5 mb-1">
+                        <i data-lucide="heart-handshake" class="w-4 h-4 text-amber-600"></i>
+                        70대 부모님 동반 핵심 꿀팁
+                    </div>
+                    <p class="text-xs sm:text-sm text-amber-900/90 leading-relaxed">
+                        ${item.seniorTip}
+                    </p>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function hideModal() {
+            const modal = document.getElementById('detail-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function closeModal(event) {
+            if (event.target.id === 'detail-modal') {
+                hideModal();
+            }
+        }
+    </script>
+</body>
+</html>
